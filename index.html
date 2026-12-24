@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch me up · ESPN concept prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="disclaimer">Speculative concept by Joshua John · not affiliated with ESPN, the NBA or Disney</p>
+
+  <div class="stage">
+    <div class="phone" id="phone">
+      <!-- Header (shared) -->
+      <header class="app-header">
+        <div class="status"><span>9:41</span><span class="status-icons" aria-hidden="true">▂▄▆ ◉ ▭</span></div>
+        <div class="bar">
+          <img class="logo" src="assets/espn-logo.jpg" alt="ESPN" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'ESPN'}))">
+          <button class="icon-btn close" id="closeBtn" aria-label="Close" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="screens" id="screens">
+
+        <!-- 1. LIVE GAME -->
+        <section class="screen live is-active" data-screen="live" aria-label="Live game">
+          <div class="body">
+            <article class="score-card hoverable" tabindex="0">
+              <div class="score-status"><span class="live-pill"><i></i>LIVE</span><span class="muted">Q4 · <span id="clock">6:12</span></span></div>
+              <div class="team-row"><span class="team-mark" style="--team:#552583"><img src="assets/lakers.png" alt="" onerror="this.remove()"></span><span class="team">Lakers</span><span class="pts" id="ptsA">98</span></div>
+              <div class="team-row lead"><span class="team-mark" style="--team:#1D428A"><img src="assets/warriors.png" alt="" onerror="this.remove()"></span><span class="team">Warriors</span><span class="pts" id="ptsB">101</span></div>
+            </article>
+
+            <button class="media hoverable" aria-label="Play live game">
+              <div class="media-img" style="--img:url('assets/live.jpg');--pos:38% 40%"></div>
+              <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="live-tag">LIVE</span>
+            </button>
+
+            <div class="prompt" id="prompt">
+              <div class="prompt-top">
+                <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+                <strong>You missed Q1–Q3</strong>
+              </div>
+              <p>Get the 4 moments that mattered in about 30 seconds.</p>
+              <button class="btn primary" id="startBtn">Catch me up · 30s</button>
+            </div>
+
+            <h3 class="section-title">Play-by-play</h3>
+            <ul class="pbp">
+              <li class="hoverable"><span class="t">6:31</span><span>GSW · 3-pt jumper</span><span class="s">98–101</span></li>
+              <li class="hoverable"><span class="t">6:58</span><span>LAL · Driving layup</span><span class="s">98–98</span></li>
+              <li class="hoverable"><span class="t">7:20</span><span>GSW · Free throw 2 of 2</span><span class="s">96–98</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 2. RECAP (cards rendered by JS) -->
+        <section class="screen recap" data-screen="recap" aria-label="Catch me up recap">
+          <div class="body">
+            <div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="4"></div>
+            <div class="card-viewport" id="viewport">
+              <div class="card-track" id="track"></div>
+            </div>
+            <div class="actions">
+              <button class="btn secondary" id="skipBtn">Skip</button>
+              <button class="btn primary" id="nextBtn">Next</button>
+            </div>
+            <p class="hint">Swipe or use ← → · hold to pause</p>
+          </div>
+        </section>
+
+        <!-- 3. PLAYING -->
+        <section class="screen playing" data-screen="playing" aria-label="Playing highlight">
+          <div class="body">
+            <span class="eyebrow">Now playing · <span id="playTitle">Highlight</span></span>
+            <div class="player" id="player">
+              <div class="media-img" id="playerImg"></div>
+              <button class="play-btn big" id="playPause" aria-label="Pause">
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+            <div class="scrubber">
+              <div class="track"><div class="fill" id="scrubFill"></div><div class="knob" id="scrubKnob"></div></div>
+              <div class="times"><span id="tNow">0:00</span><span>0:12</span></div>
+            </div>
+            <p class="caption" id="playCaption">Watch the moment, then head back to the next card.</p>
+            <div class="spacer"></div>
+            <button class="btn ghost-light" id="backBtn">Back to recap</button>
+          </div>
+        </section>
+
+        <!-- 4. CAUGHT UP -->
+        <section class="screen done" data-screen="done" aria-label="You're caught up">
+          <div class="body">
+            <div class="done-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2>You’re caught up</h2>
+            <article class="score-card hoverable" tabindex="0">
+              <div class="score-status"><span class="live-pill"><i></i>LIVE</span><span class="muted">Q4 · 6:12</span></div>
+              <div class="team-row"><span class="team-mark" style="--team:#552583"><img src="assets/lakers.png" alt="" onerror="this.remove()"></span><span class="team">Lakers</span><span class="pts">98</span></div>
+              <div class="team-row lead"><span class="team-mark" style="--team:#1D428A"><img src="assets/warriors.png" alt="" onerror="this.remove()"></span><span class="team">Warriors</span><span class="pts">101</span></div>
+            </article>
+            <div class="watch-for">
+              <span class="eyebrow">Watch for</span>
+              <ul>
+                <li>The Warriors have led for 18 straight minutes</li>
+                <li>The Lakers’ top scorer is playing with 4 fouls</li>
+              </ul>
+            </div>
+            <div class="rate" role="group" aria-label="Rate this recap">
+              <span>Was this recap helpful?</span>
+              <button class="icon-btn rate-btn" aria-pressed="false" aria-label="Helpful"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3zm0 0l4-8c1.7 0 2.5 1 2.2 2.6L12.6 9H19c1.2 0 2 1.1 1.7 2.2l-1.8 7c-.2.9-1 1.8-2 1.8H7"/></svg></button>
+              <button class="icon-btn rate-btn" aria-pressed="false" aria-label="Not helpful"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 13V4h3v9h-3zm0 0l-4 8c-1.7 0-2.5-1-2.2-2.6l.6-3.4H5c-1.2 0-2-1.1-1.7-2.2l1.8-7c.2-.9 1-1.8 2-1.8H17"/></svg></button>
+              <span class="thanks" id="thanks" aria-live="polite"></span>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn primary" id="liveBtn">Jump to live</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
